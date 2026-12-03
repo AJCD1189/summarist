@@ -1,0 +1,31 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /users/{uid}/{shelf}/{bookId} {
+      function ownsShelf() {
+        return request.auth != null && request.auth.uid == uid &&
+          shelf in ['saved', 'finished'];
+      }
+
+      function validBook() {
+        let book = request.resource.data;
+        return book.keys().hasOnly([
+          'id', 'title', 'author', 'subTitle', 'imageLink', 'color',
+          'subscriptionRequired', 'sample', 'updatedAt'
+        ]) &&
+          book.id is string && book.id.size() > 0 && book.id.size() <= 256 &&
+          book.title is string && book.title.size() > 0 && book.title.size() <= 500 &&
+          book.author is string && book.author.size() <= 500 &&
+          book.subTitle is string && book.subTitle.size() <= 2000 &&
+          book.imageLink is string && book.imageLink.size() <= 2048 &&
+          book.color is string && book.color.size() <= 128 &&
+          book.subscriptionRequired is bool && book.sample is bool &&
+          book.updatedAt is int;
+      }
+
+      allow read, delete: if ownsShelf();
+      allow create, update: if ownsShelf() && validBook();
+    }
+  }
+}

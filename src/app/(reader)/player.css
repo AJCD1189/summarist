@@ -1,0 +1,23 @@
+.reader-app {
+  .reader-player { max-width: 760px; margin-inline: auto; }
+  .reader-actions, .reader-font-controls, .reader-audio-buttons { display: flex; flex-wrap: wrap; gap: 10px; }
+  .reader-actions:not(:empty) { margin-block: 20px; }
+  .reader-action, .reader-font-controls button, .reader-audio-buttons button {
+    padding: 7px 13px;
+    border: 1px solid #527b65;
+    border-radius: 7px;
+    background: #fff;
+    color: #172d29;
+    text-decoration: none;
+    font: inherit;
+    cursor: pointer;
+  }
+  .reader-action { background: #e9efe7; font-weight: 600; }
+  .reader-action:disabled, .reader-font-controls button:disabled, .reader-audio-buttons button:disabled { opacity: .55; cursor: default; }
+  .reader-access, .reader-audio { margin-block: 24px; padding: 20px; border-radius: 12px; background: #e9efe7; }
+  .reader-access button { margin-top: 12px; }
+  .reader-audio audio { width: 100%; }
+  .reader-audio-buttons { margin-top: 8px; }
+  .reader-summary-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px; }
+  .reader-summary p { white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.7; }
+}

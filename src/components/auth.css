@@ -1,0 +1,29 @@
+.summarist-auth {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: min(420px, calc(100% - 32px));
+  max-height: calc(100% - 32px);
+  padding: 30px 24px 24px;
+  overflow: auto;
+  border: 1px solid #dce4db;
+  border-radius: 16px;
+  background: #fff;
+  color: #032b41;
+  color-scheme: light;
+  font: 16px/1.45 Arial, sans-serif;
+}
+.summarist-auth::backdrop { background: #032b4180; }
+.summarist-auth h2 { margin: 0 30px 20px 0; font-size: 1.45rem; }
+.summarist-auth button { font: inherit; cursor: pointer; }
+.summarist-auth button:disabled { opacity: .65; cursor: wait; }
+.summarist-auth :focus-visible { outline: 3px solid #087759; outline-offset: 3px; }
+.auth-close { position: absolute; right: 12px; top: 10px; border: 0; background: transparent; color: inherit; padding: 3px 8px; font-size: 1.35rem; }
+.auth-form { display: grid; gap: 8px; margin-top: 15px; }
+.auth-form label { font-weight: 600; }
+.auth-form input { min-height: 40px; width: 100%; box-sizing: border-box; padding: 8px 10px; margin-bottom: 4px; border: 1px solid #80928b; border-radius: 6px; background: white; color: inherit; font: inherit; }
+.summarist-auth .auth-guest, .summarist-auth .auth-submit { width: 100%; min-height: 42px; border: 1px solid #78978a; border-radius: 6px; font-weight: 600; color: inherit; }
+.summarist-auth .auth-guest { background: #eff6f1; }
+.summarist-auth .auth-submit { border-color: #24b46a; background: #2bd97c; }
+.summarist-auth .auth-switch { display: block; margin: 14px auto 0; border: 0; background: transparent; color: #065a46; text-decoration: underline; }
+.auth-error { margin: 0; color: #a3212a; }

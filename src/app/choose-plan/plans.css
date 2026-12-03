@@ -1,0 +1,23 @@
+.plan-page { min-height: 100vh; background: #f7f9f6; color: #032b41; color-scheme: light; font: 1rem/1.55 system-ui, sans-serif; }
+.plan-header, .plan-page main { width: min(100% - 36px, 880px); margin-inline: auto; }
+.plan-header { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding-block: 20px; }
+.plan-header img { width: min(36vw, 165px); height: auto; }
+.plan-page a { color: inherit; }
+.plan-hero { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+.plan-hero h1 { font-size: clamp(2rem, 6vw, 3.5rem); line-height: 1.1; margin-bottom: 14px; }
+.plan-hero img { max-width: 37%; height: auto; }
+.plan-form, .plan-faq { max-width: 600px; margin: 36px auto; }
+.plan-form fieldset { border: 0; padding: 0; }
+.plan-form legend, .plan-faq h2 { font-size: 1.45rem; font-weight: 700; margin-bottom: 12px; }
+.plan-option { display: flex; align-items: flex-start; gap: 12px; padding: 15px; margin-bottom: 10px; background: white; border: 1px solid #a7b6ad; border-radius: 8px; cursor: pointer; }
+.plan-option:has(input:checked) { border-color: #167449; box-shadow: 0 0 0 1px #167449; }
+.plan-option input { margin-top: 6px; accent-color: #167449; }
+.plan-option span > * { display: block; }
+.plan-form button { width: 100%; padding: 11px; border: 1px solid #168452; border-radius: 8px; background: #2bd97c; color: #032b41; font: inherit; font-weight: 700; cursor: pointer; }
+.plan-form button:disabled { opacity: .6; cursor: default; }
+.plan-test-note { margin-block: 8px; font-size: .875rem; }
+.plan-faq details { padding: 12px 0; border-top: 1px solid #c7d4c9; }
+.plan-faq summary { cursor: pointer; font-weight: 600; }
+.plan-faq p { margin-top: 8px; }
+.plan-page [role="alert"] { color: #9d2529; }
+@media (max-width: 540px) { .plan-hero img { display: none; } }

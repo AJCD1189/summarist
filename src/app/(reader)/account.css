@@ -1,0 +1,25 @@
+.reader-app {
+  .reader-body { display: grid; grid-template-columns: 188px minmax(0, 1fr); gap: 20px; width: min(100% - 32px, 1280px); margin-inline: auto; }
+  .reader-sidebar { padding-top: 30px; }
+  .reader-sidebar nav { display: block; width: 100%; min-height: 0; }
+  .reader-sidebar ul { list-style: none; padding: 0; margin: 0 0 16px; }
+  .reader-sidebar li :is(a, span) { display: flex; align-items: center; gap: 9px; padding: 7px 8px; border-radius: 6px; text-decoration: none; }
+  .reader-sidebar [aria-current="page"] { background: #e1ece2; font-weight: 700; }
+  .reader-sidebar [aria-disabled="true"] { color: #61736c; cursor: not-allowed; }
+  .reader-sidebar a:hover { background: #edf1e9; }
+  .reader-body > main { width: 100%; min-width: 0; }
+  .settings-art { width: 180px; max-width: 100%; height: auto; margin-bottom: 8px; }
+  .settings-sections section { padding: 18px; background: white; border: 1px solid #dce4db; border-radius: 12px; }
+  .settings-sections .reader-action { display: inline-block; margin-top: 12px; }
+  .library-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 12px; }
+  .book-duration { display: block; min-height: 1px; color: #4f6159; font-size: .85rem; }
+  .library-action-error { margin-top: 8px; color: #a3212a; }
+  @media (max-width: 720px) {
+    .reader-body { grid-template-columns: minmax(0, 1fr); gap: 0; }
+    .reader-sidebar { padding-top: 10px; }
+    .reader-sidebar nav { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .reader-sidebar ul { display: flex; flex-wrap: wrap; margin: 0; }
+    .reader-sidebar li:has([aria-disabled="true"]) { display: none; }
+    .reader-body > main { padding-top: 20px; }
+  }
+}
